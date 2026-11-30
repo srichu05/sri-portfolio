@@ -1,0 +1,45 @@
+{
+  "name": "ezradesmonds-portfolio",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check --minimumSeverity error",
+    "check:links": "node scripts/check-links.mjs",
+    "check:gallery": "node --experimental-strip-types scripts/check-project-gallery.mjs",
+    "verify": "npm run check && npm run check:gallery && npm run build && npm run check:links",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.9",
+    "@astrojs/react": "^6.0.0",
+    "@astrojs/sitemap": "^3.7.3",
+    "@fontsource-variable/dm-sans": "^5.3.0",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@fontsource-variable/source-sans-3": "^5.3.0",
+    "@fontsource-variable/space-grotesk": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@react-three/drei": "^10.7.8",
+    "@react-three/fiber": "^9.7.0",
+    "@react-three/postprocessing": "^3.1.1",
+    "@tailwindcss/vite": "^4.3.1",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.184.1",
+    "astro": "^6.4.7",
+    "gsap": "^3.15.0",
+    "lenis": "^1.3.25",
+    "motion": "^13.2.0",
+    "postprocessing": "^6.39.5",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "tailwindcss": "^4.3.1",
+    "three": "^0.184.0",
+    "typescript": "^6.0.3"
+  }
+}
