@@ -1,0 +1,94 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import { certifications } from '../../data/certifications';
+import { achievements } from '../../data/achievements';
+---
+
+<section id="certifications" class="py-24 border-b border-slate-800/80 bg-[#080a0d]">
+  <div class="portfolio-container">
+    <SectionHeading
+      number="07"
+      category="CREDENTIALS"
+      title="CERTIFICATIONS & ACHIEVEMENTS"
+      subtitle="Industry and academic certifications in Generative AI, Cloud, and Python."
+      description="Verified credentials from Oracle, IBM, Infosys, and NPTEL validating foundational knowledge in Generative AI architectures, prompt engineering, and algorithmic problem solving."
+    />
+
+    <!-- Certifications Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+      {certifications.map((cert, index) => (
+        <article class="p-6 rounded border border-slate-800 bg-[#10131a] flex flex-col justify-between hover:border-cyan-500/40 transition-colors">
+          <div>
+            <!-- Issuer & Index -->
+            <div class="flex items-center justify-between font-mono text-xs mb-4 pb-3 border-b border-slate-800">
+              <span class="text-cyan-400 font-bold">0{index + 1}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] uppercase font-semibold tracking-wider bg-slate-900 border border-slate-700 text-slate-300">
+                {cert.issuer}
+              </span>
+            </div>
+
+            <!-- Title -->
+            <h3 class="font-display text-base font-bold text-white mb-2 leading-snug">
+              {cert.title}
+            </h3>
+
+            <p class="font-mono text-xs text-slate-400 mb-4">
+              {cert.category}
+            </p>
+          </div>
+
+          <!-- Bottom details / verification (Gracefully hide if empty) -->
+          <div class="pt-4 border-t border-slate-800/60 flex items-center justify-between font-mono text-xs text-slate-500">
+            <span>VERIFIED CREDENTIAL</span>
+            {cert.verificationUrl ? (
+              <a
+                href={cert.verificationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-cyan-400 hover:underline flex items-center gap-1"
+              >
+                <span>Verify</span>
+                <span>↗</span>
+              </a>
+            ) : (
+              <span class="text-slate-600">ISSUED</span>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Empty achievement categories reserved cleanly -->
+    <div class="p-8 rounded border border-slate-800/80 bg-[#0d1017]">
+      <h3 class="font-display text-lg font-bold text-white mb-2">
+        Academic & Community Registry
+      </h3>
+      <p class="text-xs text-slate-400 mb-6 font-body leading-relaxed max-w-2xl">
+        Structured registry slots reserved for hackathons, research publications, conference presentations, technical awards, and open-source contributions. Populate entries in <code class="text-cyan-300">src/data/achievements.ts</code>.
+      </p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 font-mono text-xs">
+        <div class="p-3 rounded border border-slate-800/60 bg-slate-950/40 text-center">
+          <div class="text-cyan-400 font-semibold mb-1">Hackathons</div>
+          <div class="text-[10px] text-slate-500">0 Recorded</div>
+        </div>
+        <div class="p-3 rounded border border-slate-800/60 bg-slate-950/40 text-center">
+          <div class="text-cyan-400 font-semibold mb-1">Publications</div>
+          <div class="text-[10px] text-slate-500">0 Recorded</div>
+        </div>
+        <div class="p-3 rounded border border-slate-800/60 bg-slate-950/40 text-center">
+          <div class="text-cyan-400 font-semibold mb-1">Conferences</div>
+          <div class="text-[10px] text-slate-500">0 Recorded</div>
+        </div>
+        <div class="p-3 rounded border border-slate-800/60 bg-slate-950/40 text-center">
+          <div class="text-cyan-400 font-semibold mb-1">Awards</div>
+          <div class="text-[10px] text-slate-500">0 Recorded</div>
+        </div>
+        <div class="p-3 rounded border border-slate-800/60 bg-slate-950/40 text-center">
+          <div class="text-cyan-400 font-semibold mb-1">Open Source</div>
+          <div class="text-[10px] text-slate-500">0 Recorded</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

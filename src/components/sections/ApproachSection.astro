@@ -1,0 +1,96 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const phases = [
+  {
+    number: '01',
+    phase: 'RESEARCH',
+    label: 'Problem Discovery & Data Investigation',
+    summary: 'Understand the problem, investigate multisource datasets, identify algorithmic constraints, and determine the appropriate technical approach.',
+    highlights: [
+      'Data distribution analysis, spatial joins & outlier detection',
+      'Benchmark baseline ML models against complex architectures',
+      'Identify latency, token budget, and hardware constraints'
+    ],
+    accent: 'border-cyan-500/40'
+  },
+  {
+    number: '02',
+    phase: 'ENGINEER',
+    label: 'Architecture Design & Agentic Workflows',
+    summary: 'Design neural architectures, develop RAG pipelines, implement intelligent multi-agent debate loops, and integrate resilient backend APIs.',
+    highlights: [
+      'Multi-provider LLM routing (Gemini, Groq, Cohere)',
+      'Hybrid dense & sparse indexing (FAISS, BGE, BM25)',
+      'Stateful LangGraph agent reasoning with dynamic reflection'
+    ],
+    accent: 'border-indigo-500/40'
+  },
+  {
+    number: '03',
+    phase: 'DEPLOY & IMPROVE',
+    label: 'Evaluation, Testing & Continuous Optimization',
+    summary: 'Evaluate model performance, test end-to-end latency, deploy asynchronous containerized services, and continuously improve the solution.',
+    highlights: [
+      'Measure sub-5ms query and sub-15s operation latencies',
+      'Confidence-threshold fallbacks (e.g., 70% gate to Qwen)',
+      'Asynchronous FastAPI REST engines with PostgreSQL storage'
+    ],
+    accent: 'border-emerald-500/40'
+  }
+];
+---
+
+<section id="approach" class="py-24 border-b border-slate-800/80 bg-[#08090c]">
+  <div class="portfolio-container">
+    <SectionHeading
+      number="01"
+      category="METHODOLOGY"
+      title="ENGINEERING APPROACH"
+      subtitle="From exploratory research to resilient, production-ready AI systems."
+      description="Every intelligent system is built on disciplined empirical research, principled architectural design, and rigorous end-to-end latency and accuracy evaluations."
+    />
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {phases.map((phase) => (
+        <article class="approach-card flex flex-col justify-between">
+          <div>
+            <!-- Top phase number & badge -->
+            <div class="flex items-center justify-between font-mono text-xs mb-6 pb-3 border-b border-slate-800">
+              <span class="text-cyan-400 font-bold text-base">{phase.number}</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 font-medium text-slate-300 uppercase tracking-widest text-[10px]">
+                PHASE // {phase.phase}
+              </span>
+            </div>
+
+            <!-- Title & Summary -->
+            <h3 class="font-display text-xl font-bold text-white mb-2">
+              {phase.phase}
+            </h3>
+            <p class="font-mono text-xs text-cyan-300/80 mb-4 font-medium">
+              {phase.label}
+            </p>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6 font-body">
+              {phase.summary}
+            </p>
+          </div>
+
+          <!-- Highlight list -->
+          <div class="pt-5 border-t border-slate-800/80">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 font-semibold mb-2.5">
+              Disciplines & Artifacts:
+            </div>
+            <ul class="space-y-2">
+              {phase.highlights.map((item) => (
+                <li class="flex items-start gap-2 text-xs text-slate-300">
+                  <span class="text-cyan-400 mt-0.5 flex-shrink-0">▸</span>
+                  <span class="leading-relaxed">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

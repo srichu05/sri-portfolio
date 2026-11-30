@@ -1,0 +1,59 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import { skillCategories } from '../../data/capabilities';
+---
+
+<section id="stack" class="py-24 border-b border-slate-800/80 bg-[#080a0d]">
+  <div class="portfolio-container">
+    <SectionHeading
+      number="05"
+      category="CAPABILITIES"
+      title="TECHNICAL STACK & TOOLS"
+      subtitle="Categorized technologies, frameworks, and engineering primitives."
+      description="A structured overview of frameworks, data engineering libraries, agentic topologies, and deployment environments verified through practical project implementations."
+    />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {skillCategories.map((category) => (
+        <div class="stack-card flex flex-col justify-between">
+          <div>
+            <!-- Category Header -->
+            <div class="flex items-center gap-2.5 font-mono text-xs text-cyan-400 mb-2 font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+              <span class="uppercase tracking-wider">{category.title}</span>
+            </div>
+            
+            <p class="text-xs text-slate-400 mb-6 font-body leading-relaxed">
+              {category.description}
+            </p>
+
+            <!-- Skill Tags Grid -->
+            <div class="flex flex-wrap gap-2">
+              {category.skills.map((skill) => (
+                <span class={`skill-tag ${skill.highlighted ? 'highlighted font-medium' : ''}`}>
+                  {skill.name}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div class="pt-6 mt-6 border-t border-slate-800/60 font-mono text-[10px] text-slate-500 flex items-center justify-between">
+            <span>VERIFIED CAPABILITIES</span>
+            <span class="text-cyan-400">{category.skills.length} TOOLS</span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Technical Note -->
+    <div class="mt-10 p-5 rounded border border-slate-800 bg-[#0d1017] font-mono text-xs text-slate-400 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="text-cyan-400 font-bold">ℹ NOTE:</span>
+        <span>All skills are data-driven from <code class="text-cyan-300">src/data/capabilities.ts</code> without subjective percentage meters.</span>
+      </div>
+      <a href="#contact" class="text-cyan-400 hover:underline whitespace-nowrap">
+        Discuss Technical Match →
+      </a>
+    </div>
+  </div>
+</section>

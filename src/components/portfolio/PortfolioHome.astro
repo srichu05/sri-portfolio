@@ -1,0 +1,73 @@
+---
+import '../../styles/portfolio.css';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/source-sans-3';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import { publicProjects, selectedSlugs } from '../../data/studio';
+import { localizeProjects } from '../../i18n/content';
+import { SITE } from '../../data/site';
+import PortfolioHero from './PortfolioHero.astro';
+import PortfolioWork from './PortfolioWork.astro';
+import PortfolioPerson from './PortfolioPerson.astro';
+import PortfolioElsewhere from './PortfolioElsewhere.astro';
+import PortfolioApproach from './PortfolioApproach.astro';
+
+const { lang = 'en' } = Astro.props as { lang: 'en' | 'id' };
+const id = lang === 'id';
+const prefix = id ? '/id' : '';
+const manifestoLines = id ? ['PAHAMI MASALAHNYA.', 'BANGUN SOLUSINYA.'] : ['UNDERSTAND THE PROBLEM.', 'BUILD THE SOLUTION.'];
+const all = localizeProjects(publicProjects, lang);
+const featured = selectedSlugs.map(slug => all.find(project => project.slug === slug)).filter((project): project is typeof all[number] => Boolean(project));
+const navigation = [
+  { href: '#work', label: id ? 'Karya' : 'Work', image: '/assets/case-studies/flowphase-overview.webp' },
+  { href: '#about', label: id ? 'Tentang' : 'About', image: '/images/profile/sri-charan-portrait.jpg' },
+  { href: '#experience', label: id ? 'Pengalaman' : 'Experience', image: '/assets/case-studies/innofashion-landing.webp' },
+  { href: '#certifications', label: id ? 'Sertifikasi' : 'Certifications', image: '/assets/case-studies/tailor-dashboard.webp' },
+  { href: '#contact', label: id ? 'Kontak' : 'Contact', image: '/assets/case-studies/flowphase-overview.webp' },
+];
+const sectionNavigation = [
+  { href: '#introduction', label: id ? 'Pendekatan' : 'Approach' },
+  { href: '#approach', label: id ? 'Pendekatan' : 'Approach' },
+  { href: '#work', label: id ? 'Karya' : 'Work' },
+  { href: '#about', label: id ? 'Tentang' : 'About' },
+  { href: '#experience', label: id ? 'Pengalaman' : 'Experience' },
+  { href: '#archive', label: id ? 'Teknologi & Alat' : 'Stack & Tools' },
+  { href: '#certifications', label: id ? 'Sertifikasi' : 'Certifications' },
+  { href: '#contact', label: id ? 'Kontak' : 'Contact' },
+];
+---
+<div class="evidence-home studio-site" data-portfolio-home>
+  <div class="entry-curtain" aria-hidden="true"><span class="entry-title">{['SRI CHARAN', 'RAO'].map((word, wordIndex) => <><span class="entry-word">{[...word].map((letter, index) => <span class="entry-letter" style={`--letter-delay: ${((index + wordIndex * 2) % 4) * 45}ms`}>{letter}</span>)}</span>{wordIndex === 0 && <span class="entry-separator"> / </span>}</>)}</span><span class="entry-caption">{id ? 'PORTOFOLIO 2026' : 'PORTFOLIO 2026'}</span></div>
+  <div class="reading-line" aria-hidden="true"><span data-reading-progress></span></div>
+  <header class="portfolio-header">
+    <a class="portfolio-brand" href="#top" aria-label={id ? 'Sri Charan — kembali ke atas' : 'Sri Charan — back to top'}><svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="34" height="34" rx="4" fill="#171a19"/><rect x="1" y="1" width="32" height="32" rx="3" stroke="#d99b75" stroke-opacity="0.4" stroke-width="1.2"/><text x="17" y="23" font-family="'IBM Plex Mono', monospace" font-size="14" font-weight="700" fill="#f2f1eb" text-anchor="middle">SC</text></svg><strong>CHARAN<span>.</span></strong></a>
+    <button class="nav-toggle" type="button" data-open-menu aria-label={id ? 'Buka menu' : 'Open menu'} aria-haspopup="dialog" aria-controls="portfolio-menu" aria-expanded="false"><span class="menu-dots" aria-hidden="true"><i/><i/><i/><i/></span></button>
+    <a class="nav-contact" href="#contact">{id ? 'HUBUNGI SAYA' : 'CONTACT ME'}</a>
+  </header>
+  <dialog id="portfolio-menu" class="portfolio-menu" aria-label={id ? 'Menu navigasi' : 'Navigation menu'}>
+    <div class="menu-header"><a class="menu-logo" href="#top" aria-label="Sri Charan"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="34" height="34" rx="4" fill="#171a19"/><rect x="1" y="1" width="32" height="32" rx="3" stroke="#d99b75" stroke-opacity="0.4" stroke-width="1.2"/><text x="17" y="23" font-family="'IBM Plex Mono', monospace" font-size="14" font-weight="700" fill="#f2f1eb" text-anchor="middle">SC</text></svg></a><button type="button" class="nav-toggle menu-close" data-close-menu aria-label={id ? 'Tutup menu' : 'Close menu'}><span aria-hidden="true">×</span></button><a class="nav-contact" href="#contact">{id ? 'HUBUNGI SAYA' : 'CONTACT ME'}</a></div>
+    <nav class="menu-links" aria-label={id ? 'Navigasi utama' : 'Main navigation'}>{navigation.map((item,index) => <a href={item.href} aria-label={item.label} style={`--menu-index: ${index}`}>
+      <span class="menu-label">{item.label}</span>
+      <span class="menu-flow" aria-hidden="true"><span class="menu-flow-track">{[0,1].map(() => <span class="menu-flow-group">{[0,1,2].map(() => <><span>{item.label}</span><img src={item.image} alt="" width="240" height="120" loading="lazy" decoding="async"/></>)}</span>)}</span></span>
+    </a>)}</nav>
+    <footer class="menu-footer"><span>©2026 {id ? 'HAK CIPTA DILINDUNGI' : 'ALL RIGHTS RESERVED'}</span><div><div class="language-switch"><a href="/" aria-current={!id ? 'page' : undefined}>EN</a><span>/</span><a href="/id/" aria-current={id ? 'page' : undefined}>ID</a></div><a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a href={SITE.github} target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href={SITE.cvUrl} download>Download Resume ↗</a></div></footer>
+  </dialog>
+  <nav class="section-sidebar" data-section-sidebar inert aria-label={id ? 'Navigasi bagian' : 'Section navigation'}>
+    {sectionNavigation.map((item, index) => <a href={item.href} aria-label={item.label}><span class="section-marker" aria-hidden="true"><i/></span><span class="section-label"><small>{String(index + 1).padStart(2, '0')}</small>{item.label}</span></a>)}
+  </nav>
+  <div class="portfolio-flow">
+    <PortfolioHero lang={lang}/>
+    <section id="introduction" class="portfolio-manifesto" aria-label={id ? 'Pendekatan' : 'Approach'}><span class="chapter-index">00 / {id ? 'PENDEKATAN' : 'APPROACH'}</span><p class="true-focus" data-true-focus aria-label={manifestoLines.join(' ')}>{manifestoLines.map((line, index) => <>{index > 0 && <br/>}<span class="focus-word" aria-hidden="true">{line}</span></>)}<span class="focus-frame" aria-hidden="true"><i/><i/><i/><i/></span></p><div><span>{id ? 'Mahasiswa AI & ML · Pengembang Agen Otonom & Full-Stack' : 'AI & ML Undergraduate · Agentic AI & Full-Stack Builder'}</span><span>{id ? 'Menjembatani riset machine learning terapan dengan rekayasa perangkat lunak yang tangguh.' : 'Bridging applied machine learning research with resilient software engineering.'}</span></div></section>
+    <PortfolioApproach lang={lang}/>
+    <PortfolioWork lang={lang} featured={featured} prefix={prefix}/>
+    <PortfolioPerson lang={lang}/>
+    <PortfolioElsewhere lang={lang} all={all} prefix={prefix}/>
+  </div>
+  <span class="pointer-cue" aria-hidden="true" data-pointer-cue></span>
+</div>
+<script src="./portfolioMotion.ts"></script>
+<style>
+  @media (max-width: 360px) {
+    .menu-links a[href="#certifications"] { font-size: 32px; }
+  }
+</style>

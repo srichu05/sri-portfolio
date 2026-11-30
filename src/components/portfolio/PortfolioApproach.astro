@@ -1,0 +1,31 @@
+---
+const { lang } = Astro.props as { lang: 'en' | 'id' };
+const id = lang === 'id';
+const phases = [
+  {
+    name: id ? 'RISET' : 'RESEARCH',
+    image: 'research',
+    text: id
+      ? 'Pahami masalahnya, teliti datanya, identifikasi batasan, dan tentukan pendekatan teknis yang tepat.'
+      : 'Understand the problem, investigate the data, identify constraints, and determine the appropriate technical approach.'
+  },
+  {
+    name: id ? 'REKAYASA' : 'ENGINEER',
+    image: 'create',
+    text: id
+      ? 'Rancang arsitektur, kembangkan model, terapkan alur kerja cerdas, dan integrasikan teknologi yang dibutuhkan.'
+      : 'Design architectures, develop models, implement intelligent workflows, and integrate the required technologies.'
+  },
+  {
+    name: id ? 'DEVOPS & OPTIMASI' : 'DEPLOY & IMPROVE',
+    image: 'launch',
+    text: id
+      ? 'Evaluasi kinerja, uji keandalan, deploy aplikasi, dan terus tingkatkan solusinya.'
+      : 'Evaluate performance, test reliability, deploy applications, and continuously improve the solution.'
+  },
+];
+---
+<section id="approach" class="portfolio-approach" aria-label={id ? 'Tiga tahap pendekatan' : 'Three-phase approach'}>
+  <div class="approach-rail" aria-hidden="true">{phases.map((_, index) => <span>0{index + 1}</span>)}</div>
+  <div class="approach-grid">{phases.map((phase, index) => <article class="approach-phase"><img src={`/assets/approach/${phase.image}.avif`} alt="" width="96" height="96" loading="lazy" decoding="async"/><h3><span class="phase-number">0{index + 1} / </span>{phase.name}</h3><p>{phase.text}</p></article>)}</div>
+</section>
