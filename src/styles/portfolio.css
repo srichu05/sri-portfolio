@@ -289,11 +289,16 @@ body.reference-site {
   overflow: hidden;
 }
 .hero-tech-line { overflow: visible; }
-.hero-tech-word { position: relative; }
+.hero-tech-word { position: relative; flex: 0 0 calc(100% + 2.2vw); margin-inline: -1.1vw; }
 .hero-tech-effect { position: absolute; inset: -24px 0; opacity: 0; }
 .tech-text-canvas canvas { display: block; width: 100%; height: 100%; }
 .hero-tech-word:has([data-ready="true"]) .hero-tech-fallback { opacity: 0; }
 .hero-tech-word:has([data-ready="true"]) .hero-tech-effect { opacity: 1; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-tech-line:has([data-ready="true"]) + .hero-name-second {
+    margin-top: -0.22em;
+  }
+}
 .person-grid-intro { position: relative; isolation: isolate; }
 .cursor-grid-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
 .cursor-grid-canvas { display: block; width: 100%; height: 100%; }
