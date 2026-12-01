@@ -31,7 +31,7 @@ const editorialCase = Astro.props.editorialCase ?? false;
 
 const title = Astro.props.title ?? t(lang, "seo.title");
 const description = Astro.props.description ?? t(lang, "seo.description");
-const image = new URL(Astro.props.image ?? "/favicon-e-transparent.png", SITE.url).toString();
+const image = new URL(Astro.props.image ?? "/favicon-s-transparent.png", SITE.url).toString();
 const canonical = new URL(Astro.url.pathname, SITE.url).toString();
 const hasLocalizedAlternate = !Astro.url.pathname.startsWith("/404");
 const alternatePath = alternateLangPath(lang, Astro.url.pathname);
@@ -89,8 +89,9 @@ const jsonLd = [...baseStructuredData, ...extraStructuredData];
 
     <title>{title}</title>
 
-    <link rel="icon" type="image/png" sizes="256x256" href="/favicon-e-transparent.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-e-transparent.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="256x256" href="/favicon-s-transparent.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-s-transparent.png" />
     <link rel="canonical" href={canonical} />
     {hasLocalizedAlternate && (
       <>
@@ -104,7 +105,7 @@ const jsonLd = [...baseStructuredData, ...extraStructuredData];
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Ezra Desmond Sutanto" />
+    <meta property="og:site_name" content={SITE.name} />
     <meta property="og:locale" content={lang === "id" ? "id_ID" : "en_US"} />
     <meta property="og:locale:alternate" content={lang === "id" ? "en_US" : "id_ID"} />
     <meta property="og:image" content={image} />

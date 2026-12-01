@@ -1810,6 +1810,7 @@ body.reference-site {
 .portfolio-menu[open] { display:flex; flex-direction:column; animation:menu-enter .65s cubic-bezier(.76,0,.24,1) both; }
 .menu-header { flex-shrink:0; height:116px; padding:0 3.4vw; display:grid; grid-template-columns:1fr 60px 1fr; align-items:center; }
 .menu-logo { width:40px; }
+.menu-logo img { width:34px; height:40px; object-fit:contain; display:block; }
 .menu-close { background:#171a19; font:300 32px/1 var(--body); }
 .menu-links { display:flex; flex-direction:column; justify-content:center; flex:1; padding:30px 0; }
 .menu-links a { display:grid; place-items:center; position:relative; flex-shrink:0; min-height:1.25em; width:100%; padding:.12em 20px; border-top:1px solid var(--line); font:800 clamp(48px,7vw,112px)/.95 var(--display); text-transform:uppercase; letter-spacing:-.065em; overflow:hidden; }
