@@ -30,7 +30,7 @@ export const projects: Project[] = [
     statusLabel: "Research & Model Development",
     outcome:
       "Delivered a unified predictive modeling framework fusing multisource spatial-temporal indicators with attention-weighted neural risk estimation and classical ML baseline comparisons.",
-    screenshot: "/assets/case-studies/flowphase-overview.webp",
+    screenshot: "/assets/case-studies/ai-aqi-hero.jpg",
     featured: true,
     sortOrder: 1,
     detail: {
@@ -214,7 +214,7 @@ export const projects: Project[] = [
     statusLabel: "Multimodal AI Guide",
     outcome:
       "Engineered a production-ready museum companion linking edge visual classification with reliable archival question answering.",
-    screenshot: "/assets/case-studies/tailor-dashboard.webp",
+    screenshot: "/assets/case-studies/ai-museum-hero.jpg",
     featured: true,
     sortOrder: 4,
     detail: {
