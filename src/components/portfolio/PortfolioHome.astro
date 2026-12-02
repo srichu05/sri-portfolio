@@ -19,11 +19,11 @@ const manifestoLines = id ? ['PAHAMI MASALAHNYA.', 'BANGUN SOLUSINYA.'] : ['UNDE
 const all = localizeProjects(publicProjects, lang);
 const featured = selectedSlugs.map(slug => all.find(project => project.slug === slug)).filter((project): project is typeof all[number] => Boolean(project));
 const navigation = [
-  { href: '#work', label: id ? 'Karya' : 'Work', image: '/assets/case-studies/flowphase-overview.webp' },
+  { href: '#work', label: id ? 'Karya' : 'Work', image: '/assets/case-studies/ai-aqi-hero.jpg' },
   { href: '#about', label: id ? 'Tentang' : 'About', image: '/images/profile/sri-charan-portrait.jpg' },
   { href: '#experience', label: id ? 'Pengalaman' : 'Experience', image: '/assets/case-studies/innofashion-landing.webp' },
-  { href: '#certifications', label: id ? 'Sertifikasi' : 'Certifications', image: '/assets/case-studies/tailor-dashboard.webp' },
-  { href: '#contact', label: id ? 'Kontak' : 'Contact', image: '/assets/case-studies/flowphase-overview.webp' },
+  { href: '#certifications', label: id ? 'Sertifikasi' : 'Certifications', image: '/assets/case-studies/ai-museum-hero.jpg' },
+  { href: '#contact', label: id ? 'Kontak' : 'Contact', image: '/assets/case-studies/ai-aqi-hero.jpg' },
 ];
 const sectionNavigation = [
   { href: '#introduction', label: id ? 'Pendekatan' : 'Approach' },
